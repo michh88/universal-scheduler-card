@@ -1,0 +1,51 @@
+/* The harness stands in for Home Assistant's theme variables (default light and dark). */
+:root,
+[data-theme="light"] {
+  --primary-color: #03a9f4;
+  --text-primary-color: #fff;
+  --primary-text-color: #212121;
+  --secondary-text-color: #727272;
+  --disabled-text-color: #a0a0a0;
+  --card-background-color: #fff;
+  --primary-background-color: #f4f5f7;
+  --secondary-background-color: #eceef1;
+  --divider-color: rgba(0, 0, 0, 0.12);
+  --outline-color: #c4c7cc;
+  --error-color: #db4437;
+  --warning-color: #e89100;
+  --success-color: #2e9e4f;
+  --ha-card-border-radius: 16px;
+  --ha-card-border-color: rgba(0, 0, 0, 0.12);
+  --scrim: rgba(0, 0, 0, 0.32);
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --primary-text-color: #e8e8e8;
+  --secondary-text-color: #9b9b9b;
+  --disabled-text-color: #6f6f6f;
+  --card-background-color: #2b2b2b;
+  --primary-background-color: #171717;
+  --secondary-background-color: #1c1c1c;
+  --divider-color: rgba(255, 255, 255, 0.1);
+  --outline-color: #575757;
+  --error-color: #ef6b5f;
+  --warning-color: #f2a93b;
+  --success-color: #5cbf7a;
+  --ha-card-border-color: #3d3d3d;
+  --scrim: rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
+}
+ha-card {
+  display: block;
+  background: var(--card-background-color);
+  border: 1px solid var(--ha-card-border-color);
+  border-radius: var(--ha-card-border-radius);
+  overflow: hidden;
+  color: var(--primary-text-color);
+}
+body {
+  margin: 0;
+  background: var(--primary-background-color);
+  color: var(--primary-text-color);
+  font-family: Roboto, "Segoe UI", system-ui, sans-serif;
+}

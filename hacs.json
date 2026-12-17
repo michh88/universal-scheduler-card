@@ -1,0 +1,6 @@
+{
+  "name": "Universal Scheduler Card",
+  "render_readme": true,
+  "filename": "universal-scheduler-card.js",
+  "homeassistant": "2024.11.0"
+}

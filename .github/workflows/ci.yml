@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - name: Bundle size (limit 200 KB)
+        run: |
+          size=$(stat -c %s dist/universal-scheduler-card.js)
+          echo "universal-scheduler-card.js is $size bytes"
+          test "$size" -le 204800
+      - uses: actions/upload-artifact@v7
+        with:
+          name: universal-scheduler-card
+          path: dist/universal-scheduler-card.js

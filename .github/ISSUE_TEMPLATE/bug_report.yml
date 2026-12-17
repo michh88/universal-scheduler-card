@@ -1,0 +1,35 @@
+name: Bug report
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please remove private details from anything you paste, and never post an access token.
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Card version, Home Assistant version, Scheduler component version, browser and device.
+      placeholder: "Card 0.1.7, HA 2026.12, Scheduler 3.3.9, Chrome on macOS"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+  - type: textarea
+    id: config
+    attributes:
+      label: Card configuration (YAML)
+      render: yaml
+  - type: textarea
+    id: console
+    attributes:
+      label: Browser console output or screenshot

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Universal Scheduler Card · dev harness</title>
+    <link rel="stylesheet" href="./theme.css" />
+    <style>
+      .bar { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--divider-color); background: var(--card-background-color); align-items: center; font-size: 13px; }
+      .bar button, .bar select { padding: 6px 12px; border-radius: 8px; border: 1px solid var(--outline-color); background: transparent; color: inherit; font: inherit; cursor: pointer; }
+      .stage { display: flex; gap: 24px; padding: 20px; flex-wrap: wrap; align-items: flex-start; }
+      .col { width: 400px; max-width: 100%; display: grid; gap: 8px; }
+      .col h3 { margin: 0; font-size: 12px; font-weight: 500; color: var(--secondary-text-color); }
+      textarea { width: 100%; min-height: 150px; font: 12px ui-monospace, monospace; background: transparent; color: inherit; border: 1px solid var(--outline-color); border-radius: 8px; padding: 8px; box-sizing: border-box; }
+      .err { color: var(--error-color); font-size: 12px; }
+    </style>
+  </head>
+  <body>
+    <div class="bar" id="bar"></div>
+    <div class="stage" id="stage"></div>
+    <script type="module" src="./harness.ts"></script>
+  </body>
+</html>

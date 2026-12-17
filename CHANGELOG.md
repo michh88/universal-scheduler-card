@@ -2,6 +2,10 @@
 
 All notable changes to this project are listed here. The project follows [Semantic Versioning](https://semver.org).
 
+## 0.1.8
+
+- The card now takes its background, border and blur from Home Assistant's own card, so themes with see-through (glass) cards apply. Dialogs and menus use the theme's dialog colour.
+
 ## 0.1.7
 
 - The device field in the schedule editor is now a search over every device the card is allowed to schedule

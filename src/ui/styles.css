@@ -71,6 +71,11 @@ button {
   /* "selected" = neutral high-contrast fill, adapts to any theme, AA in both modes */
   --usc-sel-bg: var(--primary-text-color);
   --usc-sel-fg: var(--card-background-color);
+  /* Dialogs and menus sit above the page, so they use the theme's dialog colour: see-through card themes stay readable. */
+  --usc-surface: var(
+    --ha-dialog-surface-background,
+    var(--mdc-theme-surface, var(--card-background-color))
+  );
   --usc-tint: color-mix(in srgb, var(--primary-text-color) 8%, transparent);
   --usc-tint-hover: color-mix(in srgb, var(--primary-text-color) 12%, transparent);
   --usc-primary-tint: color-mix(in srgb, var(--primary-color) 16%, transparent);
@@ -109,11 +114,8 @@ button {
 }
 
 /* ---- card ---------------------------------------------------------------- */
+/* The surface (background, border, radius, blur) comes from Home Assistant's own <ha-card>, so every theme applies. */
 .usc-card {
-  background: var(--card-background-color);
-  border: 1px solid var(--ha-card-border-color);
-  border-radius: var(--ha-card-border-radius);
-  box-shadow: var(--ha-card-box-shadow);
   overflow: hidden;
 }
 .usc-head {
@@ -443,7 +445,7 @@ button {
   position: absolute;
   z-index: 20;
   min-width: 200px;
-  background: var(--card-background-color);
+  background: var(--usc-surface);
   border: 1px solid var(--divider-color);
   border-radius: 14px;
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
@@ -636,7 +638,7 @@ button {
   gap: 14px;
   padding: 12px 16px 14px 20px;
   border-top: 1px solid var(--divider-color);
-  background: var(--card-background-color);
+  background: var(--usc-surface);
 }
 .usc-df .sum {
   flex: 1;
@@ -1798,7 +1800,7 @@ button {
   justify-content: center;
 }
 .usc-dialog {
-  background: var(--card-background-color);
+  background: var(--usc-surface);
   color: var(--primary-text-color);
   border-radius: var(--usc-dialog-radius) var(--usc-dialog-radius) 0 0;
   display: flex;
